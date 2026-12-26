@@ -180,6 +180,8 @@ def _review(args) -> int:
     match = _PR.match(args.target)
     if not match:
         sys.exit(f"Not a PR: {args.target}. Use https://github.com/owner/repo/pull/12 or owner/repo#12.")
+    if args.checkout is not None and commit_sha(args.checkout, "HEAD") is None:
+        sys.exit(f"Couldn't read {args.checkout}: is it a git checkout with a commit?")
     from stratum_open.checks.dependencies import PackageLookup
     from stratum_open.github.api import GitHub
     from stratum_open.runner import Context, checkout_ref, load_context_policy, review_pull
